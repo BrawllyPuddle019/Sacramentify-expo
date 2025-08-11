@@ -3,7 +3,8 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import LoginScreen from './src/screens/LoginScreen';
-import ActasScreen from './src/screens/ActasScreen';
+import TestTabs from './src/screens/TestTabs';
+import MainTabs from './src/screens/MainTabs';
 
 const Stack = createStackNavigator();
 
@@ -14,12 +15,12 @@ export default function App() {
         <Stack.Screen 
           name="Login" 
           component={LoginScreen} 
-          options={{ title: 'Iniciar sesión' }}
+          options={{ headerShown: false }}
         />
         <Stack.Screen 
           name="Actas" 
-          component={ActasScreen} 
-          options={{ title: 'Actas Sacramentales' }}
+          component={MainTabs} 
+          options={{ headerShown: false }}
         />
       </Stack.Navigator>
     </NavigationContainer>

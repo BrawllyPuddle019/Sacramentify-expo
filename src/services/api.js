@@ -22,6 +22,10 @@ export const login = async (email, password) => {
     if (response.data && response.data.token) {
       await AsyncStorage.setItem('auth_token', response.data.token);
     }
+    if (response.data && response.data.user) {
+      await AsyncStorage.setItem('userName', response.data.user.name || '');
+      await AsyncStorage.setItem('userEmail', response.data.user.email || '');
+    }
     return response.data;
   } catch (error) {
     // Manejo de errores más robusto
@@ -56,5 +60,23 @@ export const logout = async () => {
   } catch (error) {
     await AsyncStorage.removeItem('auth_token');
     return false;
+  }
+};
+
+// Cambiar contraseña (requiere token)
+export const changePassword = async (currentPassword, newPassword) => {
+  try {
+    const response = await api.post('/mobile/change-password', {
+      current_password: currentPassword,
+      new_password: newPassword,
+      new_password_confirmation: newPassword // El backend requiere confirmación
+    });
+    return response.data;
+  } catch (error) {
+    if (error.response && error.response.data) {
+      throw error.response.data;
+    } else {
+      throw { message: 'Error de red o servidor no disponible' };
+    }
   }
 };
